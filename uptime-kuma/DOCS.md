@@ -26,8 +26,15 @@ Please read the rest of this document for further instructions.
 
 ## Configuration
 
-This app itself has no configuration options. Everything is managed and
-configured from within the Uptime Kuma web interface.
+The `ca_cert` option lets you add a custom CA certificate for Uptime Kuma's
+outgoing HTTPS checks. Paste the PEM-encoded certificate, including the
+`-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----` lines. Leave it
+empty to use Node.js's default trusted certificates. Restart the app after
+changing this option.
+
+This setting affects outgoing HTTPS checks only; it does not configure HTTPS
+for the Uptime Kuma web interface. Everything else is managed and configured
+from within the Uptime Kuma web interface.
 
 A couple of things are worth knowing about this app specifically:
 

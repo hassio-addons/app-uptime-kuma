@@ -15,3 +15,7 @@ ports_description:
   3001/tcp: Web interface
 discovery:
   - uptime_kuma
+options:
+  ca_cert: ""
+schema:
+  ca_cert: str?
