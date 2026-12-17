@@ -24,4 +24,6 @@ discovery:
 options:
   ca_cert: ""
 schema:
+  # This generates a single-line field; use the Configuration tab's YAML editor
+  # and the block-scalar example above to preserve PEM line breaks.
   ca_cert: str?
