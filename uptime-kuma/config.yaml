@@ -15,6 +15,12 @@ ports_description:
   3001/tcp: Web interface
 discovery:
   - uptime_kuma
+# To set a custom CA certificate, use the Configuration tab's YAML editor;
+# the default single-line field may strip PEM line breaks. For example:
+# ca_cert: |
+#   -----BEGIN CERTIFICATE-----
+#   paste the PEM certificate contents here
+#   -----END CERTIFICATE-----
 options:
   ca_cert: ""
 schema:
