@@ -26,15 +26,29 @@ Please read the rest of this document for further instructions.
 
 ## Configuration
 
-The `ca_cert` option lets you add a custom CA certificate for Uptime Kuma's
-outgoing HTTPS checks. Paste the PEM-encoded certificate, including the
-`-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----` lines. Leave it
-empty to use Node.js's default trusted certificates. Restart the app after
-changing this option.
+The `ca_cert` option adds a custom CA certificate to Node.js's process-wide
+default trust store. This affects outgoing HTTPS checks and other Node.js TLS
+clients that use the default trust store, such as direct HTTPS webhook
+notifications. It does not configure HTTPS for the Uptime Kuma web interface.
 
-This setting affects outgoing HTTPS checks only; it does not configure HTTPS
-for the Uptime Kuma web interface. Everything else is managed and configured
-from within the Uptime Kuma web interface.
+To preserve the PEM line breaks, open the app's **Configuration** tab and use
+its YAML editor rather than the single-line form field. Set `ca_cert` to a
+literal block scalar and replace the placeholder with the full PEM certificate:
+
+```yaml
+ca_cert: |
+  -----BEGIN CERTIFICATE-----
+  YOUR_BASE64_ENCODED_CERTIFICATE
+  -----END CERTIFICATE-----
+```
+
+Leave `ca_cert` empty to use Node.js's default trusted certificates. Restart
+the app after changing this option. For monitors with `tlsCa` configured, the
+monitor's explicit CA takes precedence over this process-wide CA; include the
+CA needed to trust the monitored server in that monitor's `tlsCa` setting.
+
+Everything else is managed and configured from within the Uptime Kuma web
+interface.
 
 A couple of things are worth knowing about this app specifically:
 

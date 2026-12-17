@@ -10,6 +10,7 @@ ca_cert=$(bashio::config 'ca_cert')
 if [[ -n "${ca_cert}" ]]; then
     printf '%s\n' "${ca_cert}" > /tmp/uptime-kuma-ca.pem \
         || bashio::exit.nok "Could not write the configured CA certificate"
+    # A monitor's tlsCa overrides NODE_EXTRA_CA_CERTS; include its server CA there.
     export NODE_EXTRA_CA_CERTS=/tmp/uptime-kuma-ca.pem
 fi
 
