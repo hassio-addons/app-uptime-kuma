@@ -15,6 +15,8 @@ ports_description:
   3001/tcp: Web interface
 discovery:
   - uptime_kuma
+map:
+  - ssl:ro
 # To set a custom CA certificate, use the Configuration tab's YAML editor;
 # the default single-line field may strip PEM line breaks. For example:
 # ca_cert: |
@@ -23,7 +25,9 @@ discovery:
 #   -----END CERTIFICATE-----
 options:
   ca_cert: ""
+  ca_cert_file: ""
 schema:
   # This generates a single-line field; use the Configuration tab's YAML editor
   # and the block-scalar example above to preserve PEM line breaks.
   ca_cert: str?
+  ca_cert_file: str?
