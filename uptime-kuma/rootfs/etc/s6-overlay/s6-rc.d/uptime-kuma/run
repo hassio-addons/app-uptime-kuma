@@ -6,6 +6,31 @@
 # ==============================================================================
 export NODE_PATH=/opt/node_modules
 
+ca_cert=$(bashio::config 'ca_cert')
+ca_cert_file=$(bashio::config 'ca_cert_file')
+
+if [[ -n "${ca_cert}" && -n "${ca_cert_file}" ]]; then
+    bashio::exit.nok "Configure either ca_cert or ca_cert_file, not both"
+fi
+
+if [[ -n "${ca_cert_file}" ]]; then
+    if [[ ! "${ca_cert_file}" =~ ^[A-Za-z0-9._-]+$ ]] \
+        || [[ "${ca_cert_file}" == "." || "${ca_cert_file}" == ".." ]]; then
+        bashio::exit.nok "ca_cert_file must be a filename in the /ssl directory"
+    fi
+
+    ca_cert_path="/ssl/${ca_cert_file}"
+    if [[ -L "${ca_cert_path}" || ! -f "${ca_cert_path}" || ! -r "${ca_cert_path}" || ! -s "${ca_cert_path}" ]]; then
+        bashio::exit.nok "CA certificate file /ssl/${ca_cert_file} must exist, be readable, and not be a symlink"
+    fi
+    export NODE_EXTRA_CA_CERTS="${ca_cert_path}"
+elif [[ -n "${ca_cert}" ]]; then
+    printf '%s\n' "${ca_cert}" > /tmp/uptime-kuma-ca.pem \
+        || bashio::exit.nok "Could not write the configured CA certificate"
+    # A monitor's tlsCa overrides NODE_EXTRA_CA_CERTS; include its server CA there.
+    export NODE_EXTRA_CA_CERTS=/tmp/uptime-kuma-ca.pem
+fi
+
 cd /opt/uptime-kuma || bashio::exit.nok "Could not change directory to Uptime Kuma"
 
 bashio::log.info "Starting Uptime Kuma..."

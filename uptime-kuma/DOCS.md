@@ -26,8 +26,38 @@ Please read the rest of this document for further instructions.
 
 ## Configuration
 
-This app itself has no configuration options. Everything is managed and
-configured from within the Uptime Kuma web interface.
+The `ca_cert` and `ca_cert_file` options add a custom CA certificate to Node.js's
+process-wide default trust store. This affects outgoing HTTPS checks and other
+Node.js TLS clients that use the default trust store, such as direct HTTPS
+webhook notifications. It does not configure HTTPS for the Uptime Kuma web
+interface.
+
+For a certificate file, place the PEM file in Home Assistant's `/ssl` folder
+and set `ca_cert_file` to its filename in the app's **Configuration** tab:
+
+```yaml
+ca_cert_file: my-custom-ca.pem
+```
+
+Alternatively, to enter the certificate contents, use the Configuration tab's
+YAML editor rather than the single-line form field. Set `ca_cert` to a literal
+block scalar and replace the placeholder with the full PEM certificate:
+
+```yaml
+ca_cert: |
+  -----BEGIN CERTIFICATE-----
+  YOUR_BASE64_ENCODED_CERTIFICATE
+  -----END CERTIFICATE-----
+```
+
+Configure only one of `ca_cert` or `ca_cert_file`. Leave both empty to use
+Node.js's default trusted certificates. Restart the app after changing either
+option. For monitors with `tlsCa` configured, the monitor's explicit CA takes
+precedence over this process-wide CA; include the CA needed to trust the
+monitored server in that monitor's `tlsCa` setting.
+
+Everything else is managed and configured from within the Uptime Kuma web
+interface.
 
 A couple of things are worth knowing about this app specifically:
 
