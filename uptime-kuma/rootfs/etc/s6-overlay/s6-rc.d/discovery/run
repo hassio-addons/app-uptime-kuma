@@ -9,8 +9,9 @@ declare config
 # Wait for Uptime Kuma to become available
 bashio::net.wait_for 3001 127.0.0.1 300
 
-config=$(bashio::var.json \
-    url "http://$(hostname):3001"
+config=$(
+    bashio::var.json \
+        url "http://$(hostname):3001"
 )
 
 if bashio::discovery "uptime_kuma" "${config}" > /dev/null; then
