@@ -26,8 +26,39 @@ Please read the rest of this document for further instructions.
 
 ## Configuration
 
-This app itself has no configuration options. Everything is managed and
-configured from within the Uptime Kuma web interface.
+Almost everything is managed and configured from within the Uptime Kuma web
+interface. The app itself has a single, optional, setting.
+
+**Note**: _Remember to restart the app when the configuration is changed._
+
+Example app configuration:
+
+```yaml
+cafile: my-ca.pem
+```
+
+### Option: `cafile`
+
+Do you have your own certificate authority (CA), for example, for the devices
+and services in your home network? Set this option to the file with its
+certificate, so Uptime Kuma trusts everything that is signed by it. Otherwise,
+your HTTPS monitors fail because the certificate can't be verified.
+
+The file has to be in PEM format, and can have more than one certificate in it.
+It can also be a missing intermediate certificate.
+
+**Note**: _The file MUST be stored in `/ssl/`, which is the default_
+
+Good to know:
+
+- The public certificate authorities are still trusted as well.
+- It's used for all secure connections Uptime Kuma makes itself, so not only for
+  monitors, but also for things like webhook notifications.
+- If you filled in a CA in the settings of a monitor, that monitor uses only
+  that one.
+- This doesn't enable HTTPS for the web interface of Uptime Kuma.
+
+### More about this app
 
 A couple of things are worth knowing about this app specifically:
 

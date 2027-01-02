@@ -6,6 +6,12 @@
 # ==============================================================================
 export NODE_PATH=/opt/node_modules
 
+# Trust the certificate authority of the user, on top of the public ones.
+if bashio::config.has_value 'cafile'; then
+    NODE_EXTRA_CA_CERTS="/ssl/$(bashio::config 'cafile')"
+    export NODE_EXTRA_CA_CERTS
+fi
+
 cd /opt/uptime-kuma || bashio::exit.nok "Could not change directory to Uptime Kuma"
 
 bashio::log.info "Starting Uptime Kuma..."

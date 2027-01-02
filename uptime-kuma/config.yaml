@@ -15,3 +15,8 @@ ports_description:
   3001/tcp: Web interface
 discovery:
   - uptime_kuma
+map:
+  - type: ssl
+    read_only: true
+schema:
+  cafile: str?

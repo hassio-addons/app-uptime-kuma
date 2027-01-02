@@ -1,0 +1,10 @@
+---
+configuration:
+  cafile:
+    name: CA file
+    description: >-
+      The certificate of your own certificate authority, which Uptime Kuma
+      then trusts for its HTTPS checks. The file must be stored in the
+      `/ssl/` directory.
+network:
+  3001/tcp: Web interface
