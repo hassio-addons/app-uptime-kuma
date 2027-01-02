@@ -1,0 +1,25 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# Home Assistant Community App: Uptime Kuma
+# Checks the configuration before starting Uptime Kuma
+# ==============================================================================
+declare cafile
+
+if bashio::config.has_value 'cafile'; then
+    cafile="/ssl/$(bashio::config 'cafile')"
+
+    if ! bashio::fs.file_exists "${cafile}"; then
+        bashio::exit.nok "The configured CA file does not exist: ${cafile}"
+    fi
+
+    # Node.js only logs a warning if it can't read the file, and then every
+    # check that needs it fails. So make sure it's good before starting.
+    if ! node -e '
+        const pem = require("fs").readFileSync(process.argv[1], "utf8");
+        const found = pem.match(/-----BEGIN CERTIFICATE-----[^]+?-----END CERTIFICATE-----/g);
+        found.forEach((one) => new (require("crypto").X509Certificate)(one));
+    ' "${cafile}" 2> /dev/null; then
+        bashio::exit.nok "The configured CA file is not a valid PEM file: ${cafile}"
+    fi
+fi
